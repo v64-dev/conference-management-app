@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conferences | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>Conferences</h1>
+    <p class="lead">Browse the current program by conference, track, and talk.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Conference</th>
+                <th>Program</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(conferences)}">
+                <td colspan="2" class="muted">No conferences have been published.</td>
+            </tr>
+            <tr th:each="conference : ${conferences}">
+                <td>
+                    <a class="item-title"
+                       th:href="@{/conferences/{id}(id=${conference.id})}"
+                       th:text="${conference.name}">Conference name</a>
+                </td>
+                <td>
+                    <div class="track-row" th:each="track : ${conference.tracks}">
+                        <strong th:text="${track.name}">Track</strong>
+                        <div class="tag-list">
+                            <a class="tag"
+                               th:each="talk : ${track.talks}"
+                               th:href="@{/talks/{id}(id=${talk.id})}"
+                               th:text="${talk.name}">Talk</a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create talk | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>Create talk</h1>
+    <p class="lead">Add a talk to the program and assign its room, track, and speakers.</p>
+
+    <form th:object="${createTalkForm}" th:action="@{/create/talk}" method="post">
+        <div class="field-group">
+            <label for="name">Talk name</label>
+            <input id="name" type="text" th:field="*{name}" placeholder="Talk title">
+            <span class="field-error" th:errors="*{name}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="trackId">Track</label>
+            <select id="trackId" th:field="*{trackId}">
+                <option value="">Select a track</option>
+                <option th:each="track : ${tracks}" th:text="${track.name}" th:value="${track.id}"></option>
+            </select>
+            <span class="field-error" th:errors="*{trackId}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="roomId">Room</label>
+            <select id="roomId" th:field="*{roomId}">
+                <option value="">Select a room</option>
+                <option th:each="room : ${rooms}" th:text="${room.number}" th:value="${room.id}"></option>
+            </select>
+            <span class="field-error" th:errors="*{roomId}"></span>
+        </div>
+
+        <fieldset>
+            <legend>Speakers</legend>
+            <div class="checkbox-list">
+                <label class="checkbox-item" th:each="speaker : ${speakers}">
+                    <input type="checkbox" th:field="*{speakerIds}" th:value="${speaker.id}">
+                    <span th:text="${speaker.user.username}">Speaker</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <div class="actions">
+            <button type="submit">Create talk</button>
+            <a class="button button--secondary" th:href="@{/conferences}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

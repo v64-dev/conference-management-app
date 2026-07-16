@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request could not be completed | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Request could not be completed</h1>
+    <p class="error-box" th:text="${errorMessage ?: 'The requested page is unavailable or you do not have access.'}">
+        The requested page is unavailable.
+    </p>
+    <a class="button" th:href="@{/}">Return to conferences</a>
+</main>
+</body>
+</html>

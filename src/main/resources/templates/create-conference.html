@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create conference | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>Create conference</h1>
+    <p class="lead">Name the conference and assign its available tracks.</p>
+
+    <form th:object="${createConferenceForm}" th:action="@{/create/conference}" method="post">
+        <div class="field-group">
+            <label for="name">Conference name</label>
+            <input id="name" type="text" th:field="*{name}" placeholder="e.g. Backend Engineering Summit">
+            <span class="field-error" th:errors="*{name}"></span>
+        </div>
+
+        <fieldset>
+            <legend>Tracks</legend>
+            <div class="checkbox-list">
+                <label class="checkbox-item" th:each="track : ${tracks}">
+                    <input type="checkbox" th:field="*{trackIds}" th:value="${track.id}">
+                    <span th:text="${track.name}">Track</span>
+                </label>
+                <span class="muted" th:if="${#lists.isEmpty(tracks)}">No unassigned tracks are available.</span>
+            </div>
+        </fieldset>
+
+        <div class="actions">
+            <button type="submit">Create conference</button>
+            <a class="button button--secondary" th:href="@{/conferences}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

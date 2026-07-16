@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My talk registrations | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>My talk registrations</h1>
+    <p class="lead">Talks currently assigned to your participant account.</p>
+
+    <div class="actions">
+        <a class="button" th:href="@{/participant/register-talk}">Register for a talk</a>
+        <a class="button button--secondary" th:href="@{/participant/cancel-registration}">Cancel a registration</a>
+    </div>
+
+    <p class="muted" th:if="${#sets.isEmpty(participantTalks)}">You have no talk registrations.</p>
+    <ul class="card-list">
+        <li th:each="talk : ${participantTalks}">
+            <a class="item-title" th:href="@{/talks/{id}(id=${talk.id})}" th:text="${talk.name}">Talk</a>
+            <span class="muted" th:text="|Room ${talk.rooms.number}|">Room</span>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

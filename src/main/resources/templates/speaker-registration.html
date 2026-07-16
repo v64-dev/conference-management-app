@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Speaker registration | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Speaker registration</h1>
+    <p class="lead">Create a speaker account and profile.</p>
+
+    <form th:object="${speakerRegistrationFrom}" th:action="@{/speaker/registration}" method="post">
+        <div class="field-group">
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" autocomplete="username">
+            <span class="field-error" th:errors="*{username}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" autocomplete="new-password">
+            <span class="field-help">Use at least 8 characters.</span>
+            <span class="field-error" th:errors="*{password}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" autocomplete="email">
+            <span class="field-error" th:errors="*{email}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="bio">Short bio <span class="muted">(optional)</span></label>
+            <textarea id="bio" rows="5" th:field="*{bio}" placeholder="Topics and experience"></textarea>
+            <span class="field-error" th:errors="*{bio}"></span>
+        </div>
+
+        <button type="submit">Create speaker account</button>
+    </form>
+</main>
+</body>
+</html>

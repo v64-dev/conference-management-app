@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talk details | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <a class="back-link" th:href="@{/conferences}">← All conferences</a>
+    <h1 th:text="${talk.name}">Talk name</h1>
+
+    <dl class="details-list">
+        <div>
+            <dt>Track</dt>
+            <dd th:text="${talk.track.name}">Track</dd>
+        </div>
+        <div>
+            <dt>Room</dt>
+            <dd th:text="${talk.rooms.number}">Room</dd>
+        </div>
+        <div>
+            <dt>Speakers</dt>
+            <dd>
+                <span th:each="speaker, status : ${speakerNames}"
+                      th:text="${speaker + (status.last ? '' : ', ')}">Speaker</span>
+                <span class="muted" th:if="${#lists.isEmpty(speakerNames)}">Not assigned</span>
+            </dd>
+        </div>
+    </dl>
+
+    <div class="actions" sec:authorize="hasAnyRole('EVENT_MANAGER','ADMIN')">
+        <a class="button" th:href="@{/edit/talk/{id}(id=${talk.id})}">Edit talk</a>
+    </div>
+</main>
+</body>
+</html>

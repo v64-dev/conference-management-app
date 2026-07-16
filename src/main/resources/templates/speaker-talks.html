@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My talks | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>My talks</h1>
+    <p class="lead">Talks currently assigned to your speaker profile.</p>
+
+    <p class="muted" th:if="${#sets.isEmpty(talks)}">No talks are assigned to you.</p>
+    <ul class="card-list">
+        <li th:each="talk : ${talks}">
+            <a class="item-title" th:href="@{/talks/{id}(id=${talk.id})}" th:text="${talk.name}">Talk</a>
+            <span class="muted" th:text="|${talk.track.name} · Room ${talk.rooms.number}|">Track and room</span>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

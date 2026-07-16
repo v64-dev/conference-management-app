@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Speaker profile | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Speaker profile</h1>
+
+    <dl class="details-list">
+        <div>
+            <dt>Username</dt>
+            <dd th:text="${username}">Username</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd th:text="${email ?: 'Not provided'}">Email</dd>
+        </div>
+        <div>
+            <dt>Bio</dt>
+            <dd class="preserve-lines" th:text="${#strings.isEmpty(bio) ? 'No bio added.' : bio}">Bio</dd>
+        </div>
+    </dl>
+
+    <div class="actions">
+        <a class="button" th:href="@{/speaker/change-bio}">Edit bio</a>
+        <a class="button button--secondary" th:href="@{/speaker/view-talks}">View my talks</a>
+    </div>
+</main>
+</body>
+</html>

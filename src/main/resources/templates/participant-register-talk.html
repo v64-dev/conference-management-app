@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register for a talk | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Register for a talk</h1>
+    <p class="lead">Choose a talk to add to your registrations.</p>
+
+    <form th:object="${registerTalkForm}" th:action="@{/participant/register-talk}" method="post">
+        <div class="field-group">
+            <label for="talkId">Talk</label>
+            <select id="talkId" th:field="*{talkId}">
+                <option value="">Select a talk</option>
+                <option th:each="talk : ${talks}" th:text="${talk.name}" th:value="${talk.id}"></option>
+            </select>
+            <span class="field-error" th:errors="*{talkId}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Register</button>
+            <a class="button button--secondary" th:href="@{/participant/view-talk-registrations}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

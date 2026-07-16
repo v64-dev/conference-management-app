@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Login</h1>
+    <p class="lead">Sign in to access the tools available for your role.</p>
+
+    <form th:object="${loginForm}" th:action="@{/login}" method="post">
+        <div class="field-group">
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" autocomplete="username">
+        </div>
+
+        <div class="field-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" autocomplete="current-password">
+        </div>
+
+        <p class="error-box" th:if="${globalError}" th:text="${globalError}"></p>
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="account-links">
+        <span>Need an account?</span>
+        <a th:href="@{/participant/registration}">Register as participant</a>
+        <a th:href="@{/speaker/registration}">Register as speaker</a>
+    </div>
+</main>
+</body>
+</html>

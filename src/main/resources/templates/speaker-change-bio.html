@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit speaker bio | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Edit speaker bio</h1>
+    <p class="lead">Update the biography shown on your profile.</p>
+
+    <form th:object="${speakerChangeBioForm}" th:action="@{/speaker/change-bio}" method="post">
+        <div class="field-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="7" th:field="*{bio}" th:placeholder="${currentBio}"></textarea>
+            <span class="field-help">Maximum 1000 characters.</span>
+            <span class="field-error" th:errors="*{bio}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Save bio</button>
+            <a class="button button--secondary" th:href="@{/speaker/profile}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

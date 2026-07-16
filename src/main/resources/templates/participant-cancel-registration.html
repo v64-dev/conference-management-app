@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cancel registration | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="main--narrow">
+    <h1>Cancel a registration</h1>
+    <p class="lead">Remove one talk from your current registrations.</p>
+
+    <form th:object="${deleteForm}" th:action="@{/participant/cancel-registration}" method="post">
+        <div class="field-group">
+            <label for="registrationId">Registered talk</label>
+            <select id="registrationId" th:field="*{registrationId}">
+                <option value="">Select a talk</option>
+                <option th:each="talk : ${participantTalks}" th:text="${talk.name}" th:value="${talk.id}"></option>
+            </select>
+            <span class="field-error" th:errors="*{registrationId}"></span>
+        </div>
+
+        <div class="actions">
+            <button class="button--danger" type="submit">Cancel registration</button>
+            <a class="button button--secondary" th:href="@{/participant/view-talk-registrations}">Keep registration</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

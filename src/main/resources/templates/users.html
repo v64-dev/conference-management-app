@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User management | Conference Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main>
+    <h1>User management</h1>
+    <p class="lead">Review accounts and update their assigned role.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Current role</th>
+                <th>Change role</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.username}">Username</td>
+                <td><span class="role-badge" th:text="${user.role}">Role</span></td>
+                <td>
+                    <form th:action="@{/change-role/{id}(id=${user.id})}" method="post">
+                        <label class="sr-only" th:for="|role-${user.id}|">Role for <span th:text="${user.username}"></span></label>
+                        <select th:id="|role-${user.id}|" name="role">
+                            <option th:each="role : ${roles}"
+                                    th:selected="${role == user.role}"
+                                    th:text="${#strings.replace(role.name(), '_', ' ')}"
+                                    th:value="${role.name()}"></option>
+                        </select>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
